@@ -14,7 +14,7 @@ No instructions or drawing yet. For now the program only loads the IBM logo ROM 
 Requires CMake and a C++17 compiler.
 
 ```bash
-cmake -B build
+cmake -S chip8 -B build
 make -C build
 ./build/chip8
 ```
