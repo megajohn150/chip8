@@ -12,14 +12,18 @@ private:
     uint8_t V[16];
     uint16_t PC;
 
-
     uint16_t stack[16];
     uint8_t sp;
 
     uint8_t delayTimer;
     uint8_t soundTimer;
+
+    //display
+    bool display[64][32];
+
 public:
     Chip8();
+    void clearDisplay();
     void Cycle();
     bool LoadROM(const std::string& s);
 };

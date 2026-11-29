@@ -13,6 +13,15 @@ Chip8::Chip8(): I{0}, PC{0x200},sp{0}, delayTimer{0}, soundTimer{0} {
         V[i] = 0;
         stack[i] = 0;
     };
+    clearDisplay();
+}
+
+void Chip8::clearDisplay(){
+    for(int x = 0; x < 64; x++){
+        for(int y = 0; y < 32; y++){
+            display[x][y] = false;
+        }
+    }
 }
 
 bool Chip8::LoadROM(const std::string& s) {
@@ -76,6 +85,17 @@ void Chip8::Cycle(){
         uint16_t NNN = opcode & 0x0FFF;
         PC = NNN;
         std::cout << "Done: PC = 0x" << std::hex << std::uppercase << PC << "\n";
+        break;
+    }
+    // 5th instruction: 0x00E0 - clears display
+    case 0x0000: {
+        if(opcode == 0x00E0){
+            clearDisplay();
+            std::cout << "Display cleared\n";
+        }
+        else{
+            std::cout << "not implemented yet\n";
+        }
         break;
     }
     default:
