@@ -1,6 +1,8 @@
 #include "chip8.h"
+#include <cctype>
 #include <cstdint>
 #include <fstream>
+#include <ios>
 
 
 Chip8::Chip8(): I{0}, PC{0x200},sp{0}, delayTimer{0}, soundTimer{0} {
@@ -31,10 +33,24 @@ bool Chip8::LoadROM(const std::string& s) {
 }
 
 void Chip8::Cycle(){
+    //fetch
     uint8_t firstByte = memory[PC];
     PC+=1;
     uint8_t secondByte = memory[PC];
-    uint16_t merged = (firstByte << 8) | secondByte;
+    uint16_t opcode = (firstByte << 8) | secondByte;
     PC+=1;
-    std::cout << "0x " << std::hex << merged << "\n";
+    std::cout << "0x" << std::hex << std::uppercase << opcode << "\n";
+
+    //decode
+    switch(opcode & 0xF000){
+    case 0xA000: {
+        uint16_t NNN = opcode & 0x0FFF;
+        I = NNN;
+        std::cout << "I = 0x" << std::hex << std::uppercase << I << "\n";
+        break;
+    }
+    default:
+        std::cout << "instruction unknown\n";
+        break;
+    }
 }
