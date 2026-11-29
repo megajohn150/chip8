@@ -111,7 +111,15 @@ void Chip8::Cycle(){
         uint8_t startingVY = V[Y];
         for(int row = 0; row < N; row++){
             uint8_t sprite = memory[I + row];
-            std::cout << static_cast<int>(sprite) << ", ";
+            for(int col = 0; col < 8; col++){
+                if ((sprite & 0x80 >> col) != 0){
+                    std::cout << "#";
+                }
+                else{
+                    std::cout << ".";
+                }
+            }
+            std::cout << "\n";
         }
         break;
     }
