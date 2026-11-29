@@ -20,9 +20,11 @@ int main()
         return 1;
     }
 
-    cout << "Loaded ROM successfully\n";
+    cout << "Loaded ROM successfully\n\n";
 
-    chip.Cycle();
-    chip.Cycle();
+    for (int i = 0; i < 5; i++){
+        chip.Cycle();
+    }
+
     return 0;
 }
