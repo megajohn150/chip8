@@ -41,21 +41,34 @@ void Chip8::Cycle(){
     uint8_t secondByte = memory[PC];
     uint16_t opcode = (firstByte << 8) | secondByte;
     PC+=1;
-    std::cout << "Cycle: " << cycles << "\n";
+    std::cout << std::dec <<  "Cycle: " << cycles << "\n";
     std::cout << "Current instruction: 0x" << std::hex << std::uppercase << opcode << "\n";
     //decode
     switch(opcode & 0xF000){
+    // 1st instruction
     case 0xA000: {
         uint16_t NNN = opcode & 0x0FFF;
         I = NNN;
         std::cout << "Done: I = 0x" << std::hex << std::uppercase << I << "\n";
         break;
     }
+    // 2nd instruction
     case 0x6000: {
         uint8_t X = (opcode & 0x0F00) >> 8;
         uint8_t NN = opcode & 0x00FF;
         V[X] = NN;
         std::cout << "Done: V[" << static_cast<int>(X) << "] = " << static_cast<int>(NN) << "\n";
+        break;
+    }
+    // 3rd instruction
+    case 0x7000: {
+        uint8_t X = (opcode & 0x0F00) >> 8;
+        uint8_t NN = opcode & 0x00FF;
+        uint8_t before = V[X];
+        V[X] += NN;
+        std::cout << "Done: V[" << static_cast<int>(X) << "] = 0x" << static_cast<int>(before) << " + 0x"
+          << static_cast<int>(NN) << " -> 0x"
+          << static_cast<int>(V[X]) << "\n";
         break;
     }
     default:

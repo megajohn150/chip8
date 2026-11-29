@@ -22,7 +22,7 @@ int main()
 
     cout << "Loaded ROM successfully\n\n";
 
-    for (int i = 0; i < 5; i++){
+    for (int i = 0; i < 12; i++){
         chip.Cycle();
     }
 
