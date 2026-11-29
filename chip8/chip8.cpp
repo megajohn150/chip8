@@ -1,4 +1,5 @@
 #include "chip8.h"
+#include <cstdint>
 #include <fstream>
 
 
@@ -27,4 +28,13 @@ bool Chip8::LoadROM(const std::string& s) {
         position++;
     }
     return true;
-};
+}
+
+void Chip8::Cycle(){
+    uint8_t firstByte = memory[PC];
+    PC+=1;
+    uint8_t secondByte = memory[PC];
+    uint16_t merged = (firstByte << 8) | secondByte;
+    PC+=1;
+    std::cout << "0x " << std::hex << merged << "\n";
+}

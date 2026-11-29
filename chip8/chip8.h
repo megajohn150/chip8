@@ -20,6 +20,7 @@ private:
     uint8_t soundTimer;
 public:
     Chip8();
+    void Cycle();
     bool LoadROM(const std::string& s);
 };
 

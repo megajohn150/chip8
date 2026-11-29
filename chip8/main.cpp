@@ -10,13 +10,19 @@ int main()
     string prefixes[4] = {"", "../", "../../", "../../../"};
 
     Chip8 chip;
+    bool loaded = false;
     for(int i = 0; i < 4; i++){
-        if(chip.LoadROM(prefixes[i] + name)){
-            cout << "Loaded ROM successfully\n";
-            return 0;
-        }
+        loaded = chip.LoadROM(prefixes[i] + name);
+        if(loaded) break;
+    }
+    if(!loaded){
+        cout << "Error loading ROM\n";
+        return 1;
     }
 
-    cout << "Error loading ROM\n";
-    return 1;
+    cout << "Loaded ROM successfully\n";
+
+    chip.Cycle();
+    chip.Cycle();
+    return 0;
 }
