@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <fstream>
 #include <ios>
+#include <iostream>
 
 
 Chip8::Chip8(): I{0}, PC{0x200},sp{0}, delayTimer{0}, soundTimer{0} {
@@ -95,6 +96,22 @@ void Chip8::Cycle(){
         }
         else{
             std::cout << "not implemented yet\n";
+        }
+        break;
+    }
+    // 6th instruction: 0xDXYN - draws display
+    case 0xD000: {
+        uint8_t X = (opcode & 0x0F00) >> 8;
+        uint8_t Y = (opcode & 0x00F0) >> 4;
+        uint8_t N = opcode & 0x000F;
+        std::cout << "X: " << static_cast<int>(X) << "  |  Y: " << static_cast<int>(Y) <<
+                    "  |  N: " << static_cast<int>(N) << "\n";
+
+        uint8_t startingVX = V[X];
+        uint8_t startingVY = V[Y];
+        for(int row = 0; row < N; row++){
+            uint8_t sprite = memory[I + row];
+            std::cout << static_cast<int>(sprite) << ", ";
         }
         break;
     }
