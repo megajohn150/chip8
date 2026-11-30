@@ -26,6 +26,20 @@ void Chip8::clearDisplay(){
     }
 }
 
+void Chip8::drawDisplay(){
+    for(int y = 0; y < 32; y++){
+        for(int x = 0; x < 64; x++){
+            if(display[x][y]){
+                std::cout << "#";
+            }
+            else{
+                std::cout << ".";
+            }
+        }
+        std::cout << "\n";
+    }
+};
+
 bool Chip8::LoadROM(const std::string& s) {
     std::ifstream file(s, std::ios::binary);
     if (!file) {
@@ -42,6 +56,8 @@ bool Chip8::LoadROM(const std::string& s) {
     }
     return true;
 }
+
+
 void Chip8::Cycle(){
     cycles++;
     //fetch
@@ -214,17 +230,3 @@ void Chip8::Cycle(){
     }
     std::cout << "\n";
 }
-
-void Chip8::drawDisplay(){
-    for(int y = 0; y < 32; y++){
-        for(int x = 0; x < 64; x++){
-            if(display[x][y]){
-                std::cout << "#";
-            }
-            else{
-                std::cout << ".";
-            }
-        }
-        std::cout << "\n";
-    }
-};
