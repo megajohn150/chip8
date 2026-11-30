@@ -24,6 +24,7 @@ private:
 public:
     Chip8();
     void clearDisplay();
+    void drawDisplay();
     void Cycle();
     bool LoadROM(const std::string& s);
 };
