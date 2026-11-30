@@ -6,8 +6,11 @@ My CHIP-8 emulator written in C++. I'm building it to understand how a CPU works
 
 - `Chip8` class: 4 KB of memory, V0-VF registers, I, PC, stack, timers
 - loading a ROM from a file at address `0x200`
+- fetch, decode, execute cycle
+- instructions `00E0`, `1NNN`, `6XNN`, `7XNN`, `ANNN`, `DXYN`
+- drawing in the terminal (XOR, collision flag in `VF`, clipping at the screen edges)
 
-No instructions or drawing yet. For now the program only loads the IBM logo ROM and prints whether it worked.
+The program loads the IBM logo ROM, runs 25 cycles and draws the logo, printing each instruction along the way.
 
 ## Build
 
@@ -21,7 +24,7 @@ make -C build
 
 ## Roadmap
 
-- [ ] instructions needed for the IBM logo and drawing in the terminal
+- [x] instructions needed for the IBM logo and drawing in the terminal
 - [ ] remaining instructions
 - [ ] timers and keyboard
 - [ ] debugger

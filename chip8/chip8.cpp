@@ -114,7 +114,7 @@ void Chip8::Cycle(){
                     bool& pixel = display[x][y];
                     bool before = pixel;
                     pixel = !pixel;
-                    if(before) V[0xF] = 1; // checing collision
+                    if(before) V[0xF] = 1; // checking collision
                 }
             }
         }
