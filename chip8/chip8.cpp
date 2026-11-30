@@ -152,6 +152,62 @@ void Chip8::Cycle(){
         if(V[X] != V[Y]) PC+=2;
         break;
     }
+    // 13th instruction: 0x8XY_ family
+    case 0x8000: {
+        switch(N){
+        case 0: {
+            V[X] = V[Y];
+            break;
+        }
+        case 1: { // OR
+            V[X] |= V[Y];
+            break;
+        }
+        case 2: { // AND
+            V[X] &= V[Y];
+            break;
+        }
+        case 3: { // XOR
+            V[X] ^= V[Y];
+            break;
+        }
+        case 4: { // overflow flag while adding
+            uint16_t sum = V[X] + V[Y];
+            V[X] = sum;
+            V[0xF] = (V[X] < sum) ? 1 : 0;
+            break;
+        }
+        case 5: { // overflow flag while subscracting 
+            bool borrow = V[X] < V[Y];
+            V[X] -= V[Y];
+            V[0xF] = (!borrow) ? 1 : 0;
+            break;
+        }
+        case 6: { // move 1 from the right side
+            uint8_t leftover = ((V[X]) & 0b00000001);
+            V[X] = V[X] >> 1;
+            V[0xF] = leftover;
+            break;
+        }
+        case 7: { // overflow flag while flipped subscracting 
+            bool borrow = V[X] > V[Y];
+            V[X] = V[Y] - V[X];
+            V[0xF] = (!borrow) ? 1 : 0;
+            break;
+        }
+        case 0xE: { // move 1 from the left side
+            uint8_t leftover = (((V[X]) & 0b10000000) >> 7);
+            V[X] = V[X] << 1;
+            V[0xF] = leftover;
+            break;
+        }
+        default: {
+            std::cout << "instruction unknown\n";
+            break;
+        }
+        }
+        break;
+    }
     default:
         std::cout << "instruction unknown\n";
         break;
