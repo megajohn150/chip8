@@ -17,7 +17,8 @@ private:
 
     uint8_t delayTimer;
     uint8_t soundTimer;
-
+    
+    int cycles;
     //display
     bool display[64][32];
 

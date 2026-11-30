@@ -25,8 +25,6 @@ int main()
     for (int i = 0; i < 25; i++){
         chip.Cycle();
     }
-    std::cout << "\n\n\n";
-    chip.drawDisplay();
 
     return 0;
 }

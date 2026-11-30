@@ -15,6 +15,7 @@ Chip8::Chip8(): I{0}, PC{0x200},sp{0}, delayTimer{0}, soundTimer{0} {
         stack[i] = 0;
     };
     clearDisplay();
+    cycles = 0;
 }
 
 void Chip8::clearDisplay(){
@@ -41,8 +42,6 @@ bool Chip8::LoadROM(const std::string& s) {
     }
     return true;
 }
-int cycles = 0;
-
 void Chip8::Cycle(){
     cycles++;
     //fetch
@@ -54,26 +53,26 @@ void Chip8::Cycle(){
     std::cout << std::dec <<  "Cycle: " << cycles << "\n";
     std::cout << "Current instruction: 0x" << std::hex << std::uppercase << opcode << "\n";
     //decode
+    uint8_t X = (opcode & 0x0F00) >> 8;
+    uint8_t Y = (opcode & 0x00F0) >> 4;
+    uint8_t N = opcode & 0x000F;
+    uint8_t NN = opcode & 0x00FF;
+    uint16_t NNN = opcode & 0x0FFF;
     switch(opcode & 0xF000){
     // 1st instruction: 0xANNN - wirtes NNN to I
     case 0xA000: {
-        uint16_t NNN = opcode & 0x0FFF;
         I = NNN;
         std::cout << "Done: I = 0x" << std::hex << std::uppercase << I << "\n";
         break;
     }
     // 2nd instruction: 0x6XNN - writes NN to V[X]
     case 0x6000: {
-        uint8_t X = (opcode & 0x0F00) >> 8;
-        uint8_t NN = opcode & 0x00FF;
         V[X] = NN;
         std::cout << "Done: V[" << static_cast<int>(X) << "] = " << static_cast<int>(NN) << "\n";
         break;
     }
     // 3rd instruction: 0x7XNN - add NN to V[X]
     case 0x7000: {
-        uint8_t X = (opcode & 0x0F00) >> 8;
-        uint8_t NN = opcode & 0x00FF;
         uint8_t before = V[X];
         V[X] += NN;
         std::cout << "Done: V[" << static_cast<int>(X) << "] = 0x" << static_cast<int>(before) << " + 0x"
@@ -83,7 +82,6 @@ void Chip8::Cycle(){
     }
     // 4th instruction: 0x1NNN - writes NNN to PC
     case 0x1000: {
-        uint16_t NNN = opcode & 0x0FFF;
         PC = NNN;
         std::cout << "Done: PC = 0x" << std::hex << std::uppercase << PC << "\n";
         break;
@@ -101,34 +99,26 @@ void Chip8::Cycle(){
     }
     // 6th instruction: 0xDXYN - draws display
     case 0xD000: {
-        uint8_t X = (opcode & 0x0F00) >> 8;
-        uint8_t Y = (opcode & 0x00F0) >> 4;
-        uint8_t N = opcode & 0x000F;
         std::cout << "X: " << static_cast<int>(X) << "  |  Y: " << static_cast<int>(Y) <<
                     "  |  N: " << static_cast<int>(N) << "\n";
-
         uint8_t startingVX = V[X] % 64;
         uint8_t startingVY = V[Y] % 32;
         V[0xF] = 0;
         for(int row = 0; row < N; row++){
             uint8_t sprite = memory[I + row];
             for(int col = 0; col < 8; col++){
-                if ((sprite & 0x80 >> col) != 0){
-                    // std::cout << "#";
+                if ((sprite & (0x80 >> col)) != 0){
                     int x = startingVX + col;
                     int y = startingVY + row;
                     if(x >= 64 || y >= 32) break;
                     bool& pixel = display[x][y];
                     bool before = pixel;
                     pixel = !pixel;
-                    if(before) V[0xF] = 1; // checing colision
-                }
-                else{
-                    // std::cout << ".";
+                    if(before) V[0xF] = 1; // checing collision
                 }
             }
-            // std::cout << "\n";
         }
+        drawDisplay();
         break;
     }
     default:
