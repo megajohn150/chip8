@@ -7,7 +7,7 @@ My CHIP-8 emulator written in C++. I'm building it to understand how a CPU works
 - `Chip8` class: 4 KB of memory, V0-VF registers, I, PC, stack, timers
 - loading a ROM from a file at address `0x200`
 - fetch, decode, execute cycle
-- instructions `00E0`, `1NNN`, `6XNN`, `7XNN`, `ANNN`, `DXYN`
+- instructions `00E0`, `00EE`, `1NNN`, `2NNN`, `3XNN`, `4XNN`, `5XY0`, `6XNN`, `7XNN`, `9XY0`, `ANNN`, `DXYN`
 - drawing in the terminal (XOR, collision flag in `VF`, clipping at the screen edges)
 
 The program loads the IBM logo ROM, runs 25 cycles and draws the logo, printing each instruction along the way.

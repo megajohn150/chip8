@@ -86,14 +86,18 @@ void Chip8::Cycle(){
         std::cout << "Done: PC = 0x" << std::hex << std::uppercase << PC << "\n";
         break;
     }
-    // 5th instruction: 0x00E0 - clears display
+    // 5th & 8th inscrution
     case 0x0000: {
-        if(opcode == 0x00E0){
+        if(opcode == 0x00E0){ // 5th instruction: 0x00E0 - clears display
             clearDisplay();
             std::cout << "Display cleared\n";
         }
+        else if(opcode == 0x00EE){ // 8th instruction: 0x00EE - returns stack[sp] to PC
+            sp--;
+            PC = stack[sp];
+        }
         else{
-            std::cout << "not implemented yet\n";
+            std::cout << "instruction unknown\n";
         }
         break;
     }
@@ -119,6 +123,33 @@ void Chip8::Cycle(){
             }
         }
         drawDisplay();
+        break;
+    }
+    // 7th instruction: 0x2NNN - pushes current PC to stack, PC = NNN
+    case 0x2000: {
+        stack[sp] = PC;
+        sp++;
+        PC = NNN;
+        break;
+    }
+    // 9th instruction: 0x3XNN - skip next inscrution if V[X] == NN
+    case 0x3000: {
+        if(V[X] == NN) PC+=2;
+        break;
+    }
+    // 10th instruction: 0x4XNN - skip next inscrution if V[X] != NN
+    case 0x4000: {
+        if(V[X] != NN) PC+=2;
+        break;
+    }
+    // 11th instruction: 0x5XY0 - skip next inscrution if V[X] == V[Y];
+    case 0x5000: {
+        if(V[X] == V[Y]) PC+=2;
+        break;
+    }
+    // 12th instruction: 0x9XY0 - skip next inscrution if V[X] != V[Y];
+    case 0x9000: {
+        if(V[X] != V[Y]) PC+=2;
         break;
     }
     default:
