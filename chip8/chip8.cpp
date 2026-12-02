@@ -224,6 +224,28 @@ void Chip8::Cycle(){
         }
         break;
     }
+    // 14th instruction: 0xFX__ family
+    case 0xF000: {
+        switch(NN){
+        case 0x1E: { // add V[X] to I
+            I += V[X];
+            std::cout << static_cast<int>(V[X]) << " added to I\n";
+            break;
+        }
+        case 0x55: { // copy V[i] to memory[I + i] while 'i' is 0-X
+            for(int i = 0; i <= X; i++){
+                memory[I + i] = V[i];
+            }
+            std::cout << "Copied " << static_cast<int>(X+1) << " times\n";
+            break;
+        }
+        default: {
+            std::cout << "instruction unknown\n";
+            break;
+        }
+        }
+        break;
+    }
     default:
         std::cout << "instruction unknown\n";
         break;
