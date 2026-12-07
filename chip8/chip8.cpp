@@ -236,7 +236,14 @@ void Chip8::Cycle(){
             for(int i = 0; i <= X; i++){
                 memory[I + i] = V[i];
             }
-            std::cout << "Copied " << static_cast<int>(X+1) << " times\n";
+            std::cout << "Stored V0-V" << static_cast<int>(X) << " in memory\n";
+            break;
+        }
+        case 0x65: { // copy memory[I + i] to V[i] while 'i' is 0-X
+            for(int i = 0; i <= X; i++){
+                V[i] = memory[I + i];
+            }
+            std::cout << "Loaded V0-V" << static_cast<int>(X) << " from memory\n";
             break;
         }
         default: {
