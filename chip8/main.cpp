@@ -5,7 +5,7 @@ using namespace std;
 
 int main()
 {
-    string name = "2-ibm-logo.ch8";
+    string name = "3-corax+.ch8";
 
     string prefixes[4] = {"", "../", "../../", "../../../"};
 
@@ -22,7 +22,7 @@ int main()
 
     cout << "Loaded ROM successfully\n\n";
 
-    for (int i = 0; i < 25; i++){
+    for (int i = 0; i < 5000; i++){
         chip.Cycle();
     }
 

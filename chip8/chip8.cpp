@@ -4,7 +4,7 @@
 #include <fstream>
 #include <ios>
 #include <iostream>
-
+#include <cstdlib>
 
 Chip8::Chip8(): I{0}, PC{0x200},sp{0}, delayTimer{0}, soundTimer{0} {
     for(int i = 0; i < 4096; i++){
@@ -246,11 +246,23 @@ void Chip8::Cycle(){
             std::cout << "Loaded V0-V" << static_cast<int>(X) << " from memory\n";
             break;
         }
+        case 0x33: { // BCD: V[X] digits (hundreds, tens, ones) to memory[I], [I+1], [I+2]
+            memory[I] = V[X] / 100; // hundreds
+            memory[I + 1] = (V[X] % 100) / 10; // tens
+            memory[I + 2] = V[X] % 10; // ones
+            std::cout << "Stored digits of " << static_cast<int>(V[X]) << " at memory[I..I+2]\n";
+            break;
+        }
         default: {
             std::cout << "instruction unknown\n";
             break;
         }
         }
+        break;
+    }
+    case 0xC000: { // CXNN: V[X] = random number masked with NN
+        V[X] = rand() & NN;
+        std::cout << "V" << static_cast<int>(X) << " set to random value masked with " << static_cast<int>(NN) << "\n";
         break;
     }
     default:
